@@ -1,0 +1,11 @@
+brain/
+conversations/
+browser_recordings/
+annotations/
+knowledge/
+playground/
+prompting/
+scratch/
+skills/
+mcp_config.json
+installation_id
