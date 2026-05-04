@@ -3,9 +3,17 @@ conversations/
 browser_recordings/
 annotations/
 knowledge/
-playground/
 prompting/
 scratch/
 skills/
 mcp_config.json
 installation_id
+
+# Project Artifacts
+**/node_modules/
+**/.next/
+**/dist/
+**/build/
+*.log
+.env*
+.DS_Store

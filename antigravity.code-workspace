@@ -1,0 +1,30 @@
+{
+	"folders": [
+		{
+			"name": "ROOT (Workspace)",
+			"path": "."
+		},
+		{
+			"name": "CinderRank",
+			"path": "projects/active/cinderrank"
+		},
+		{
+			"name": "Craigslist Scraper",
+			"path": "projects/active/craigslist-scraper"
+		},
+		{
+			"name": "Curbside Valet",
+			"path": "projects/active/curbside-valet"
+		},
+		{
+			"name": "Antigravity Guide",
+			"path": "projects/learning/antigravity-guide"
+		}
+	],
+	"settings": {
+		"files.exclude": {
+			"**/node_modules": true,
+			"**/.next": true
+		}
+	}
+}

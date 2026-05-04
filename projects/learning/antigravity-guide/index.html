@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn Antigravity — Master Agent-First Development</title>
+  <meta name="description" content="Interactive learning platform for Google Antigravity. Quizzes, code playgrounds, hands-on exercises, and guided walkthroughs.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Prism.js — Syntax Highlighting -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.css" rel="stylesheet">
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Mobile Header -->
+  <header class="mobile-header" id="mobileHeader">
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="mobile-logo">
+      <span class="logo-icon">🛸</span>
+      <span>Learn Antigravity</span>
+    </div>
+    <div class="mobile-progress-ring" id="mobileProgressRing">
+      <svg viewBox="0 0 36 36" class="progress-ring-svg">
+        <path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+        <path class="ring-fill" id="mobileRingFill" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+      </svg>
+      <span class="ring-text" id="mobileRingText">0%</span>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">🛸</span>
+        <div>
+          <h1>Learn Antigravity</h1>
+          <span class="logo-subtitle">Agent-first development</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-container">
+      <svg class="search-icon" viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+        <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z"/>
+      </svg>
+      <input type="search" id="searchInput" placeholder="Search topics, terms..." autocomplete="off">
+      <kbd class="search-kbd">/</kbd>
+    </div>
+
+    <!-- Overall Progress -->
+    <div class="sidebar-progress">
+      <div class="progress-header">
+        <span class="progress-label">Course Progress</span>
+        <span class="progress-value" id="progressValue">0%</span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progressBarFill"></div>
+      </div>
+      <div class="progress-stats">
+        <span id="quizzesCompleted">0</span> of <span id="quizzesTotal">0</span> quizzes passed
+      </div>
+    </div>
+
+    <!-- Navigation Topics -->
+    <nav class="nav-topics" id="navTopics" aria-label="Topics">
+      <!-- Dynamically populated -->
+    </nav>
+
+    <!-- Keyboard Shortcuts -->
+    <div class="sidebar-footer">
+      <div class="shortcut-hints">
+        <span><kbd>←</kbd><kbd>→</kbd> Navigate</span>
+        <span><kbd>/</kbd> Search</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+      <div class="powered-by">
+        <span class="dot"></span> Built with Antigravity agents
+      </div>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main Content -->
+  <main class="main" id="main">
+    <!-- Welcome Screen (shown when no topic selected) -->
+    <div class="welcome-screen" id="welcomeScreen">
+      <div class="welcome-hero">
+        <div class="welcome-badge">Interactive Course</div>
+        <div class="welcome-icon">🛸</div>
+        <h2 class="welcome-title">Master <span class="gradient-text">Antigravity</span></h2>
+        <p class="welcome-subtitle">
+          6 interactive topics · Quizzes · Code playgrounds · Hands-on exercises
+        </p>
+        <div class="welcome-stats" id="welcomeStats">
+          <!-- Dynamically populated -->
+        </div>
+        <button class="btn btn-primary btn-glow" id="startBtn">
+          Start Learning →
+        </button>
+      </div>
+
+      <!-- Course overview cards -->
+      <div class="course-overview" id="courseOverview">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+
+    <!-- Topic Content (shown when a topic is selected) -->
+    <div class="topic-view" id="topicView" style="display:none;">
+      <!-- Topic Header -->
+      <div class="topic-header" id="topicHeader">
+        <div class="topic-meta">
+          <span class="topic-difficulty" id="topicDifficulty"></span>
+          <span class="topic-time" id="topicTime"></span>
+        </div>
+        <div class="topic-title-row">
+          <span class="topic-icon" id="topicIcon"></span>
+          <h2 class="topic-title" id="topicTitle"></h2>
+        </div>
+        <div class="learning-objectives" id="learningObjectives">
+          <h3 class="objectives-title">🎯 After this topic you'll be able to:</h3>
+          <ul id="objectivesList"></ul>
+        </div>
+      </div>
+
+      <!-- Tab Bar -->
+      <div class="tab-bar" id="tabBar">
+        <!-- Dynamically populated -->
+      </div>
+
+      <!-- Tab Content -->
+      <div class="tab-content" id="tabContent">
+        <!-- Dynamically populated -->
+      </div>
+
+      <!-- Topic Footer -->
+      <div class="topic-footer" id="topicFooter">
+        <!-- Copy-paste prompts -->
+        <div class="prompt-section" id="promptSection" style="display:none;">
+          <h3 class="section-heading">📋 Copy-Paste Prompts</h3>
+          <p class="section-desc">Ready-to-use prompts you can paste directly into Antigravity:</p>
+          <div class="prompt-cards" id="promptCards"></div>
+        </div>
+
+        <!-- Related Topics -->
+        <div class="related-topics" id="relatedTopics" style="display:none;">
+          <h3 class="section-heading">📚 Related Topics</h3>
+          <div class="related-cards" id="relatedCards"></div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="topic-nav">
+          <button class="btn btn-ghost" id="prevTopicBtn">← Previous</button>
+          <button class="btn btn-primary" id="nextTopicBtn">Next Topic →</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Glossary Tooltip (global, positioned via JS) -->
+  <div class="glossary-tooltip" id="glossaryTooltip" role="tooltip">
+    <div class="tooltip-term" id="tooltipTerm"></div>
+    <div class="tooltip-def" id="tooltipDef"></div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Libraries (loaded defer) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.1/marked.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markdown.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
+  <!-- App -->
+  <script src="app.js" defer></script>
+</body>
+</html>

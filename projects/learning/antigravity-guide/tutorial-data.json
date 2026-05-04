@@ -1,0 +1,634 @@
+{
+  "appTitle": "Learn Antigravity",
+  "appSubtitle": "Master agent-first development",
+  "glossary": {
+    "agent": "A specialized AI module that performs a specific type of action — editing files, running commands, or controlling a browser.",
+    "workspace": "The project folder on your local machine where Antigravity operates. All files, artifacts, and context are scoped to a workspace.",
+    "artifact": "Any structured output Antigravity produces beyond code — plans, screenshots, recordings, walkthroughs, and analysis documents.",
+    "prompt": "A natural-language instruction you give to Antigravity describing what you want built, fixed, or explained.",
+    "plan": "A numbered list of steps Antigravity creates before executing your request. You review and approve it first.",
+    "skill": "A packaged set of instructions that extends Antigravity's capabilities for specific domains — like security auditing, database design, or UI frameworks.",
+    "tool": "A function an agent can call — like write_to_file, run_command, or click_browser_pixel. Tools are how agents interact with the world.",
+    "context window": "The total amount of text an AI model can 'see' at once. Managing it efficiently is key to reliable agent behavior.",
+    "knowledge item": "Distilled notes from past conversations that Antigravity uses to maintain context across sessions.",
+    "browser agent": "The sub-agent that opens web pages, clicks elements, fills forms, takes screenshots, and records interactions to verify your app works.",
+    "editor agent": "The sub-agent that creates, reads, and modifies files in your workspace.",
+    "terminal agent": "The sub-agent that runs shell commands — installing packages, starting servers, running tests.",
+    "MCP": "Model Context Protocol — a standard for connecting AI agents to external tools and services.",
+    "hook": "A script that runs automatically before or after specific agent actions — like linting code before every commit."
+  },
+  "topics": [
+    {
+      "id": "what-is-antigravity",
+      "title": "What is Antigravity?",
+      "icon": "🚀",
+      "difficulty": "beginner",
+      "estimatedMinutes": 8,
+      "learningObjectives": [
+        "Explain what Antigravity is and how it differs from a regular code editor",
+        "Describe the agent-first development workflow",
+        "Write your first effective prompt"
+      ],
+      "sections": [
+        {
+          "tab": "Overview",
+          "content": "Google Antigravity is an AI-powered agentic coding environment built by Google DeepMind. Instead of writing every line of code yourself, you describe what you want in plain English and Antigravity's {{agent}}s build it for you.\n\nIt combines a code editor, terminal, and browser into one intelligent {{workspace}}. The AI can create files, run commands, open web pages, take screenshots, and iterate on your feedback — all autonomously.\n\nThink of it as pair-programming with an AI that has hands: it can type, click, and verify its own work.\n\n**Key difference from ChatGPT/Copilot:** Those tools suggest code. Antigravity *executes* — it writes files, runs them, checks the output, and fixes problems in a loop."
+        },
+        {
+          "tab": "Deep Dive",
+          "content": "### How Antigravity Actually Works\n\nWhen you send a {{prompt}}, here's what happens under the hood:\n\n**1. Understanding** — The AI parses your request and identifies what needs to happen (create files? run tests? open a browser?).\n\n**2. Planning** — It creates a {{plan}} — a numbered list of steps. You see this plan and can approve, edit, or reject it.\n\n**3. Execution** — Specialized {{agent}}s carry out each step. The {{editor agent}} writes files. The {{terminal agent}} runs commands. The {{browser agent}} verifies UI.\n\n**4. Verification** — After each step, Antigravity checks its own work. If a command fails, it reads the error and retries. If the UI looks wrong, the browser agent catches it.\n\n**5. Iteration** — You review the result and give feedback. The cycle repeats until you're satisfied.\n\n### The Agent Architecture\n\nAntigravity isn't one AI — it's an orchestrator that coordinates specialized sub-agents:\n\n- **Editor Agent** — Uses {{tool}}s like `write_to_file`, `replace_file_content`, and `view_file`\n- **Terminal Agent** — Uses `run_command` and `command_status` to execute and monitor shell commands\n- **Browser Agent** — Uses `open_browser_url`, `click_browser_pixel`, `capture_browser_screenshot`\n- **Search Agent** — Uses `grep_search`, `find_by_name` to understand your codebase\n- **Web Agent** — Uses `read_url_content`, `search_web` to find documentation and solutions"
+        },
+        {
+          "tab": "Hands-On",
+          "type": "code-playground",
+          "description": "Try writing a prompt below, then see how Antigravity would break it into agent actions. Edit the prompt and click 'Analyze' to see different breakdowns.",
+          "starterCode": "Build me a dark-themed portfolio site\nwith a hero section, project grid,\nand a contact form that sends emails.",
+          "analysisRules": [
+            { "keyword": "dark", "agent": "Editor", "action": "Create styles.css with dark color scheme (--bg: #0a0a0f, --text: #e8e6f0)" },
+            { "keyword": "hero", "agent": "Editor", "action": "Create index.html with <section class='hero'> containing headline + CTA" },
+            { "keyword": "grid", "agent": "Editor", "action": "Add CSS Grid layout (.project-grid { display: grid; ... })" },
+            { "keyword": "portfolio", "agent": "Editor", "action": "Create project card components with image, title, description" },
+            { "keyword": "contact", "agent": "Editor", "action": "Create <form> with name, email, message fields + validation" },
+            { "keyword": "form", "agent": "Editor", "action": "Add form submission handler with fetch() API call" },
+            { "keyword": "email", "agent": "Terminal", "action": "Install email service: npm install @sendgrid/mail" },
+            { "keyword": "site", "agent": "Terminal", "action": "Start dev server: npx serve . -l 3000" },
+            { "keyword": "site", "agent": "Browser", "action": "Navigate to localhost:3000, screenshot each section" }
+          ]
+        },
+        {
+          "tab": "Quiz",
+          "questions": [
+            {
+              "question": "What makes Antigravity different from GitHub Copilot?",
+              "options": [
+                "Antigravity uses a larger AI model",
+                "Antigravity executes actions (writes files, runs commands, checks browser) — not just suggests code",
+                "Antigravity works offline",
+                "Antigravity only works with Python"
+              ],
+              "correct": 1,
+              "explanation": "Copilot suggests code inline. Antigravity actually executes — it writes files, runs them, opens browsers, and fixes problems autonomously. It's the difference between advice and action."
+            },
+            {
+              "question": "What is the correct order of Antigravity's workflow?",
+              "options": [
+                "Execute → Plan → Prompt → Verify",
+                "Prompt → Execute → Plan → Verify",
+                "Prompt → Plan → Execute → Verify → Iterate",
+                "Plan → Prompt → Verify → Execute"
+              ],
+              "correct": 2,
+              "explanation": "The flow is: you write a prompt → Antigravity creates a plan → you approve → agents execute → results are verified → you iterate with feedback."
+            },
+            {
+              "question": "Which of these is NOT an Antigravity agent?",
+              "options": [
+                "Editor Agent",
+                "Browser Agent",
+                "Database Agent",
+                "Terminal Agent"
+              ],
+              "correct": 2,
+              "explanation": "Antigravity has Editor, Terminal, and Browser agents. There's no dedicated 'Database Agent' — database operations are handled through the Terminal Agent (running SQL commands) or Editor Agent (modifying schema files)."
+            }
+          ]
+        }
+      ],
+      "relatedTopics": ["agents", "prompt-to-app"],
+      "copyPastePrompts": [
+        {
+          "label": "Your first Antigravity prompt",
+          "prompt": "Create a simple landing page with a hero section, a features grid, and a footer. Use a dark theme with purple accents. Make it mobile-friendly.",
+          "whatItDoes": "Editor creates 3 files (HTML/CSS/JS), Terminal starts a server, Browser verifies the layout."
+        },
+        {
+          "label": "Ask Antigravity to explain itself",
+          "prompt": "Explain how you work. What agents do you use? How do you plan and execute tasks? Show me your capabilities step by step.",
+          "whatItDoes": "Antigravity will describe its own architecture, list available tools, and demonstrate each agent."
+        }
+      ]
+    },
+    {
+      "id": "workspaces",
+      "title": "Workspaces & Projects",
+      "icon": "📁",
+      "difficulty": "beginner",
+      "estimatedMinutes": 6,
+      "learningObjectives": [
+        "Understand what a workspace is and how files are organized",
+        "Navigate the .gemini directory structure",
+        "Set up a new project workspace correctly"
+      ],
+      "sections": [
+        {
+          "tab": "Overview",
+          "content": "A {{workspace}} is simply the folder where your project lives. When you open Antigravity, it connects to a workspace directory on your machine.\n\nEverything Antigravity does — creating files, running commands, saving {{artifact}}s — happens inside this workspace. Each workspace has its own conversation history and context.\n\nYou can have multiple workspaces for different projects. Antigravity remembers the context of each one independently through {{knowledge item}}s."
+        },
+        {
+          "tab": "Deep Dive",
+          "content": "### The .gemini Directory\n\nEvery Antigravity workspace has a hidden `.gemini/` folder that stores its brain:\n\n```\nyour-project/\n├── .gemini/\n│   └── antigravity/\n│       ├── brain/          ← Conversation logs, artifacts, screenshots\n│       │   └── <conv-id>/  ← One folder per conversation\n│       │       ├── *.md    ← Artifact documents\n│       │       └── *.png   ← Screenshots\n│       ├── skills/         ← Installed skill packages\n│       ├── playground/     ← Scratch projects\n│       └── knowledge/      ← Distilled knowledge items\n├── src/\n├── package.json\n└── README.md\n```\n\n### Key Concepts\n\n**Artifacts Directory** — When Antigravity creates analysis reports, implementation plans, or walkthroughs, they're saved as Markdown files in the `brain/<conversation-id>/` folder.\n\n**Knowledge Items** — After conversations, a separate knowledge agent distills key learnings into reusable notes. These persist across sessions so Antigravity remembers what it learned.\n\n**Skills Directory** — Installable packages that extend Antigravity's capabilities. A 'security audit' skill teaches it OWASP patterns. A 'React' skill teaches it modern component patterns.\n\n### Workspace Isolation\n\nEach workspace is fully isolated:\n- Separate conversation history\n- Separate knowledge base\n- Separate installed skills\n- Commands run in the workspace's directory context\n\nThis means your e-commerce project won't interfere with your ML project."
+        },
+        {
+          "tab": "Hands-On",
+          "type": "interactive-explorer",
+          "description": "Click through this simulated workspace to explore what each file and folder does. Click any item for details.",
+          "fileTree": [
+            { "path": "my-app/", "type": "folder", "info": "Root of your project workspace. Antigravity operates within this directory." },
+            { "path": "my-app/src/", "type": "folder", "info": "Your source code. The Editor Agent reads and writes files here." },
+            { "path": "my-app/src/index.html", "type": "file", "info": "Entry point. The Browser Agent navigates to this via a dev server." },
+            { "path": "my-app/src/styles.css", "type": "file", "info": "Styles. The Editor Agent creates and modifies CSS based on your design requirements." },
+            { "path": "my-app/src/app.js", "type": "file", "info": "App logic. The Editor Agent writes JavaScript, then the Terminal Agent runs it to test." },
+            { "path": "my-app/package.json", "type": "file", "info": "Dependencies. The Terminal Agent runs 'npm install' and manages packages." },
+            { "path": "my-app/.gemini/", "type": "folder", "info": "Antigravity's brain. Stores conversations, knowledge, skills, and artifacts." },
+            { "path": "my-app/.gemini/antigravity/brain/", "type": "folder", "info": "Conversation logs and artifacts from every session." },
+            { "path": "my-app/.gemini/antigravity/skills/", "type": "folder", "info": "Installed skills that extend Antigravity's capabilities (security, React, etc)." },
+            { "path": "my-app/.gemini/antigravity/knowledge/", "type": "folder", "info": "Distilled knowledge items — what Antigravity learned across sessions." }
+          ]
+        },
+        {
+          "tab": "Quiz",
+          "questions": [
+            {
+              "question": "Where does Antigravity store its conversation history and artifacts?",
+              "options": [
+                "In the cloud",
+                "In the .gemini/antigravity/brain/ directory",
+                "In a separate database",
+                "In the node_modules folder"
+              ],
+              "correct": 1,
+              "explanation": "All conversation logs, artifacts (screenshots, plans, analysis docs), and recordings are stored locally in .gemini/antigravity/brain/<conversation-id>/."
+            },
+            {
+              "question": "What are Knowledge Items?",
+              "options": [
+                "Copy-paste code snippets",
+                "Configuration files for the IDE",
+                "Distilled notes from past conversations that persist across sessions",
+                "Third-party plugins"
+              ],
+              "correct": 2,
+              "explanation": "Knowledge Items are created by a separate knowledge agent that reads your conversations and distills key learnings into reusable notes. They help Antigravity remember context across sessions."
+            },
+            {
+              "question": "Are workspaces isolated from each other?",
+              "options": [
+                "No, they share everything",
+                "Yes — separate history, knowledge, and skills per workspace",
+                "Only the files are separate",
+                "Only if you configure isolation manually"
+              ],
+              "correct": 1,
+              "explanation": "Each workspace is fully isolated with its own conversation history, knowledge base, installed skills, and execution context."
+            }
+          ]
+        }
+      ],
+      "relatedTopics": ["what-is-antigravity", "artifacts"],
+      "copyPastePrompts": [
+        {
+          "label": "Explore your workspace",
+          "prompt": "List all files in my current workspace. Show me the project structure as a tree and explain what each file does. Highlight any configuration files.",
+          "whatItDoes": "Uses find_by_name and list_dir to map your project, then creates a structured explanation."
+        },
+        {
+          "label": "Set up a new project",
+          "prompt": "Create a new React + TypeScript project using Vite. Include folders for components, hooks, utils, and tests. Add ESLint and Prettier configs. Set up a basic App component.",
+          "whatItDoes": "Terminal runs 'npx create-vite', Editor adds folder structure, Terminal installs dev dependencies."
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "title": "Agents & Tools",
+      "icon": "🤖",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 12,
+      "learningObjectives": [
+        "Name the three core agents and their specific tools",
+        "Understand when each agent is invoked during a task",
+        "Predict which agent handles a given request"
+      ],
+      "sections": [
+        {
+          "tab": "Overview",
+          "content": "Antigravity uses specialized {{agent}}s — think of them as different 'hands' the AI can use:\n\n**{{editor agent}}** — Creates and modifies files. It can write code, edit specific lines, search your codebase, and manage your project structure.\n\n**{{terminal agent}}** — Runs shell commands. It installs packages, starts dev servers, runs tests, and checks build output.\n\n**{{browser agent}}** — Opens web pages, clicks buttons, fills forms, takes screenshots, and records interactions. It's how Antigravity verifies that your app actually works.\n\nThese agents work together automatically. For example: the editor creates a file → the terminal starts a server → the browser navigates to it to verify everything looks right."
+        },
+        {
+          "tab": "Deep Dive",
+          "content": "### Editor Agent — Complete Tool Reference\n\n| Tool | What it does | When it's used |\n|------|-------------|----------------|\n| `write_to_file` | Creates a new file with content | New files, overwriting existing |\n| `replace_file_content` | Edits a single block of text | Single contiguous change |\n| `multi_replace_file_content` | Edits multiple non-adjacent blocks | Scattered changes in one file |\n| `view_file` | Reads file contents (with line numbers) | Understanding existing code |\n| `find_by_name` | Searches for files by name/pattern | Finding files in a project |\n| `grep_search` | Searches file contents with regex | Finding specific code patterns |\n\n### Terminal Agent — Complete Tool Reference\n\n| Tool | What it does | When it's used |\n|------|-------------|----------------|\n| `run_command` | Executes a shell command | Installing, building, testing |\n| `command_status` | Checks if a background command is done | Monitoring long-running processes |\n| `send_command_input` | Sends input to a running command | Interactive prompts, REPL input |\n| `read_terminal` | Reads terminal output | Checking logs and errors |\n\n### Browser Agent — Complete Tool Reference\n\n| Tool | What it does | When it's used |\n|------|-------------|----------------|\n| `browser_subagent` | Launches a browser task | Any UI verification |\n| `open_browser_url` | Navigates to a URL | Opening your app |\n| `click_browser_pixel` | Clicks at exact coordinates | Button clicks, navigation |\n| `type_in_browser` | Types text into inputs | Form filling, search |\n| `capture_browser_screenshot` | Saves a screenshot | Visual verification |\n\n### How Agents Collaborate\n\nFor a typical \"build me a web app\" request:\n\n1. **Editor** creates HTML, CSS, JS files\n2. **Terminal** runs `npm install` if needed\n3. **Terminal** starts a dev server (`npx serve .`)\n4. **Browser** navigates to localhost\n5. **Browser** takes screenshots of each page\n6. **Browser** clicks through interactive elements\n7. If something looks wrong → **Editor** fixes the code\n8. **Browser** re-verifies\n\nThis loop continues until the result matches your request."
+        },
+        {
+          "tab": "Hands-On",
+          "type": "agent-challenge",
+          "description": "For each task below, predict which agent(s) will be used. Click to reveal the answer.",
+          "challenges": [
+            {
+              "task": "Install the lodash package and import it into my project",
+              "answer": "Terminal Agent runs `npm install lodash`, then Editor Agent adds `import _ from 'lodash'` to your file.",
+              "agents": ["Terminal", "Editor"]
+            },
+            {
+              "task": "Check if my login form works correctly",
+              "answer": "Browser Agent opens the page, types a username/password into the form fields, clicks Submit, and captures a screenshot of the result.",
+              "agents": ["Browser"]
+            },
+            {
+              "task": "Find all files that import the 'utils' module",
+              "answer": "Editor Agent uses `grep_search` with the query `import.*utils` to find all matching files.",
+              "agents": ["Editor"]
+            },
+            {
+              "task": "Run my test suite and fix any failures",
+              "answer": "Terminal Agent runs `npm test` → reads the error output → Editor Agent fixes the failing code → Terminal Agent re-runs tests. Loop until all pass.",
+              "agents": ["Terminal", "Editor"]
+            },
+            {
+              "task": "Deploy my app to a hosting service",
+              "answer": "Terminal Agent runs the deploy command (e.g., `vercel deploy` or `npx netlify deploy`), monitors the output, and may use Browser Agent to verify the live URL.",
+              "agents": ["Terminal", "Browser"]
+            }
+          ]
+        },
+        {
+          "tab": "Quiz",
+          "questions": [
+            {
+              "question": "Which tool does the Editor Agent use to search for code patterns inside files?",
+              "options": [
+                "find_by_name",
+                "search_web",
+                "grep_search",
+                "read_url_content"
+              ],
+              "correct": 2,
+              "explanation": "grep_search searches file contents using regex patterns (like 'git grep'). find_by_name searches for files by name/path, not contents."
+            },
+            {
+              "question": "You ask Antigravity: 'Take a screenshot of my app on mobile'. Which agent handles this?",
+              "options": [
+                "Editor Agent",
+                "Terminal Agent",
+                "Browser Agent",
+                "All three agents"
+              ],
+              "correct": 2,
+              "explanation": "The Browser Agent handles all visual verification — it can resize the viewport to mobile dimensions, navigate to your app, and capture_browser_screenshot."
+            },
+            {
+              "question": "What happens when a Terminal Agent command fails?",
+              "options": [
+                "It stops and asks you what to do",
+                "It reads the error output, fixes the problem, and retries",
+                "It ignores the error and continues",
+                "It deletes the file that caused the error"
+              ],
+              "correct": 1,
+              "explanation": "Antigravity reads error output, diagnoses the problem (missing dependency? syntax error? wrong path?), uses the Editor Agent to fix the code, then the Terminal Agent retries the command."
+            },
+            {
+              "question": "In a typical 'build me a web app' task, what's the agent execution order?",
+              "options": [
+                "Browser → Terminal → Editor",
+                "Terminal → Editor → Browser",
+                "Editor → Terminal → Browser",
+                "Editor → Browser → Terminal"
+              ],
+              "correct": 2,
+              "explanation": "First, Editor creates the files. Then Terminal installs dependencies and starts the server. Finally, Browser navigates to the app and verifies it works."
+            }
+          ]
+        }
+      ],
+      "relatedTopics": ["what-is-antigravity", "plans"],
+      "copyPastePrompts": [
+        {
+          "label": "Use the browser agent",
+          "prompt": "Open my app in the browser at different sizes (mobile 375px, tablet 768px, desktop 1440px). Take a screenshot of each and report any layout issues you find.",
+          "whatItDoes": "Browser Agent resizes viewport, captures screenshots, and uses visual analysis to identify CSS problems."
+        },
+        {
+          "label": "Debug with the terminal agent",
+          "prompt": "Run my test suite. If any tests fail, read the error messages carefully, trace the root cause in the source code, fix the bugs, and re-run until all tests pass. Show me what you changed.",
+          "whatItDoes": "Terminal runs tests → reads errors → Editor traces and fixes → Terminal re-runs. Repeats until green."
+        }
+      ]
+    },
+    {
+      "id": "plans",
+      "title": "Plans & Execution",
+      "icon": "📋",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 10,
+      "learningObjectives": [
+        "Understand why Antigravity plans before it executes",
+        "Read and critique an Antigravity plan",
+        "Write prompts that result in better plans"
+      ],
+      "sections": [
+        {
+          "tab": "Overview",
+          "content": "Before Antigravity writes any code, it creates a {{plan}}. A plan is a numbered list of steps that breaks your request into small, manageable tasks.\n\nPlans help you understand what the AI intends to do before it does it. You can review, edit, or reject a plan before execution.\n\nEach step maps to one or more {{agent}} actions. After each step, Antigravity reports what changed.\n\nThis is the core loop: {{prompt}} → {{plan}} → execute → verify → iterate."
+        },
+        {
+          "tab": "Deep Dive",
+          "content": "### Anatomy of a Good Plan\n\nHere's an example plan Antigravity might create for 'Add user authentication to my Express app':\n\n```\n1. Install dependencies\n   → Terminal: npm install bcrypt jsonwebtoken express-session\n\n2. Create User model\n   → Editor: Create src/models/User.js with email, passwordHash fields\n\n3. Create auth middleware\n   → Editor: Create src/middleware/auth.js with JWT verification\n\n4. Create auth routes\n   → Editor: Create src/routes/auth.js with /register and /login\n   → Editor: Add password hashing with bcrypt\n   → Editor: Add JWT token generation\n\n5. Integrate routes into app\n   → Editor: Update src/app.js to mount /api/auth routes\n\n6. Create protected route example\n   → Editor: Update src/routes/dashboard.js with auth middleware\n\n7. Write tests\n   → Editor: Create tests/auth.test.js with register/login tests\n   → Terminal: Run npm test\n\n8. Verify in browser\n   → Terminal: Start server\n   → Browser: Test register → login → access dashboard flow\n```\n\n### What Makes a Plan Good?\n\n1. **Right granularity** — Not too detailed (\"write line 47\") or too vague (\"build the backend\")\n2. **Correct ordering** — Dependencies installed before code that uses them\n3. **Verification built in** — Tests and browser checks at the end\n4. **Clear agent mapping** — You know which agent does what\n\n### How to Influence the Plan\n\nYour {{prompt}} directly affects plan quality. Compare:\n\n**Vague prompt:** \"Add auth to my app\"\n→ Generic plan, might not match your stack\n\n**Specific prompt:** \"Add JWT authentication to my Express app using bcrypt for password hashing. Create register and login endpoints under /api/auth. Add middleware that protects routes. Write tests with Jest.\"\n→ Targeted plan that matches your exact needs\n\n### Plan Modification\n\nYou can always modify plans:\n- \"Skip step 3 — I already have auth middleware\"\n- \"Add a step for database migration between steps 2 and 3\"\n- \"Replace step 7 with integration tests instead of unit tests\"\n- \"Don't start coding yet — just show me the plan and wait for my approval\""
+        },
+        {
+          "tab": "Hands-On",
+          "type": "plan-builder",
+          "description": "Drag steps into the correct order to build a valid plan for 'Deploy a Node.js app to production'. Then check your answer!",
+          "shuffledSteps": [
+            { "id": "s5", "text": "Browser: Verify the live URL loads correctly", "order": 5 },
+            { "id": "s2", "text": "Editor: Create a Dockerfile with Node.js base image", "order": 2 },
+            { "id": "s4", "text": "Terminal: Push image and deploy to cloud provider", "order": 4 },
+            { "id": "s1", "text": "Terminal: Run tests to ensure everything passes", "order": 1 },
+            { "id": "s3", "text": "Terminal: Build the Docker image locally", "order": 3 },
+            { "id": "s6", "text": "Editor: Write deployment documentation", "order": 6 }
+          ]
+        },
+        {
+          "tab": "Quiz",
+          "questions": [
+            {
+              "question": "Why does Antigravity create a plan before executing?",
+              "options": [
+                "It's slower but more impressive",
+                "So you can review, approve, and modify before any code is written",
+                "Because the AI can't execute without a plan",
+                "Plans are optional — it's just for show"
+              ],
+              "correct": 1,
+              "explanation": "Plans give you control. You can review what Antigravity intends to do, catch misunderstandings early, modify steps, skip unnecessary work, and add missing steps — all before a single line of code is written."
+            },
+            {
+              "question": "Which prompt will produce a better plan?",
+              "options": [
+                "'Add auth'",
+                "'Add JWT auth to my Express app with bcrypt, /api/auth endpoints, and Jest tests'",
+                "Both produce the same plan",
+                "Neither — Antigravity always creates the same plan"
+              ],
+              "correct": 1,
+              "explanation": "Specific prompts produce targeted plans. Mentioning your tech stack (Express, bcrypt, JWT, Jest) helps Antigravity create steps that match your exact setup instead of guessing."
+            }
+          ]
+        }
+      ],
+      "relatedTopics": ["agents", "prompt-to-app"],
+      "copyPastePrompts": [
+        {
+          "label": "Request a plan only (no execution)",
+          "prompt": "I want to add user authentication to my app. DON'T start coding yet — first, create a detailed numbered plan with 6-10 steps. For each step, specify which agent will do the work and what tool it will use. Wait for my approval before executing.",
+          "whatItDoes": "Antigravity creates a plan artifact but waits for your explicit 'go ahead' before any file is touched."
+        },
+        {
+          "label": "Modify a plan",
+          "prompt": "That plan looks good, but: skip step 3 (I already have that), move step 7 before step 5, and add a new step after step 4 for writing unit tests. Then execute the updated plan.",
+          "whatItDoes": "Antigravity restructures the plan and executes the modified version."
+        }
+      ]
+    },
+    {
+      "id": "artifacts",
+      "title": "Artifacts & Outputs",
+      "icon": "📦",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 8,
+      "learningObjectives": [
+        "List the five types of artifacts Antigravity produces",
+        "Understand where artifacts are stored and how to find them",
+        "Request specific artifact types in your prompts"
+      ],
+      "sections": [
+        {
+          "tab": "Overview",
+          "content": "{{Artifact}}s are the outputs Antigravity produces beyond just code files. They include:\n\n**📄 Implementation Plans** — Markdown documents outlining the step-by-step approach before coding begins.\n\n**📝 Walkthroughs** — Detailed explanations of how code works, with file links and diagrams.\n\n**📸 Screenshots** — Captured by the {{browser agent}} to verify UI correctness.\n\n**🎬 Recordings** — WebP video recordings of browser interactions, saved automatically.\n\n**📊 Diffs** — Code change summaries showing what was added, modified, or removed.\n\nArtifacts are saved to your {{workspace}}'s `.gemini/antigravity/brain/<conversation-id>/` directory."
+        },
+        {
+          "tab": "Deep Dive",
+          "content": "### Artifact Types in Detail\n\n#### Implementation Plans\nCreated before coding begins. Contains numbered steps, agent assignments, and success criteria.\n```markdown\n# Implementation Plan: User Dashboard\n## Step 1: Create dashboard route\n- Agent: Editor\n- Files: src/routes/dashboard.js\n- Success: Route registered, returns 200\n```\n\n#### Walkthroughs\nCreated after implementation. Explains architecture, design decisions, and how to extend the code.\n```markdown\n# Architecture Walkthrough\n## Data Flow\nUser clicks button → handler in app.js:L45 → \nfetch() to /api/data → response rendered in DOM\n```\n\n#### Screenshots\nPNG files captured by the Browser Agent. Used to verify:\n- Layout matches the design\n- No visual regressions\n- Responsive design works at different sizes\n\n#### Recordings\nWebP videos of browser sessions. Show exactly what the Browser Agent did:\n- Which pages it visited\n- What it clicked\n- How the UI responded\n\n#### Diffs\nShown in the conversation as code change summaries. Help you review exactly what changed without reading entire files.\n\n### How to Use Artifacts Effectively\n\n1. **Request them explicitly** — 'Create a walkthrough document explaining the architecture'\n2. **Reference them in follow-ups** — 'Look at the plan from our last conversation'\n3. **Share them** — Artifact .md files are standalone and shareable\n4. **Build on them** — 'Update the walkthrough to include the new auth module'"
+        },
+        {
+          "tab": "Hands-On",
+          "type": "artifact-matcher",
+          "description": "Match each scenario to the artifact type you'd request. Click a scenario, then click the matching artifact type.",
+          "pairs": [
+            { "scenario": "I want to understand how my codebase is structured before making changes", "artifact": "Walkthrough", "icon": "📝" },
+            { "scenario": "I need to verify my app looks correct on mobile devices", "artifact": "Screenshot", "icon": "📸" },
+            { "scenario": "I want a detailed step-by-step approach before any coding begins", "artifact": "Implementation Plan", "icon": "📄" },
+            { "scenario": "I need to show my team exactly what the AI agent did in the browser", "artifact": "Recording", "icon": "🎬" },
+            { "scenario": "I want to review exactly which lines of code were changed", "artifact": "Diff", "icon": "📊" }
+          ]
+        },
+        {
+          "tab": "Quiz",
+          "questions": [
+            {
+              "question": "Where are artifacts stored on your machine?",
+              "options": [
+                "In the project root directory",
+                "In .gemini/antigravity/brain/<conversation-id>/",
+                "In a cloud storage bucket",
+                "In the node_modules folder"
+              ],
+              "correct": 1,
+              "explanation": "Artifacts are stored locally in the .gemini/antigravity/brain/ directory, organized by conversation ID. Each conversation gets its own folder."
+            },
+            {
+              "question": "What artifact type would you request to understand a new codebase?",
+              "options": [
+                "Screenshot",
+                "Recording",
+                "Walkthrough",
+                "Diff"
+              ],
+              "correct": 2,
+              "explanation": "A Walkthrough artifact explains architecture, data flow, design decisions, and key files — perfect for understanding an unfamiliar codebase."
+            }
+          ]
+        }
+      ],
+      "relatedTopics": ["workspaces", "prompt-to-app"],
+      "copyPastePrompts": [
+        {
+          "label": "Create a walkthrough artifact",
+          "prompt": "Create a comprehensive walkthrough document explaining my project's architecture. Include: file structure, data flow diagrams (as Mermaid), key design decisions, and how the components connect. Save it as an artifact.",
+          "whatItDoes": "Editor analyzes your codebase, creates a detailed Markdown walkthrough with diagrams and file links."
+        },
+        {
+          "label": "Multi-viewport screenshots",
+          "prompt": "Open my app in the browser at three viewport sizes: mobile (375×812), tablet (768×1024), and desktop (1440×900). Take a screenshot of the homepage at each size and save them as artifacts. Report any responsive design issues.",
+          "whatItDoes": "Browser Agent captures three screenshots, and Antigravity analyzes them for layout problems."
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "title": "Skills & Extensions",
+      "icon": "🧩",
+      "difficulty": "advanced",
+      "estimatedMinutes": 10,
+      "learningObjectives": [
+        "Understand what Skills are and how they extend Antigravity",
+        "Know when a skill is activated vs. regular behavior",
+        "Find and use skills for your specific domain"
+      ],
+      "sections": [
+        {
+          "tab": "Overview",
+          "content": "{{Skill}}s are packaged sets of instructions that extend Antigravity's capabilities. Think of them as 'expertise modules' — when you install a skill, Antigravity gains deep knowledge of a specific domain.\n\nFor example:\n- **security-audit** — Teaches OWASP patterns, vulnerability scanning, threat modeling\n- **react-best-practices** — Teaches React 19 patterns, hooks, Server Components\n- **docker-expert** — Teaches Dockerfile optimization, multi-stage builds, security\n- **prisma-expert** — Teaches schema design, migrations, query optimization\n\nSkills are activated automatically based on your request. Ask about Docker and the Docker skill kicks in. Ask about security and the security skill activates."
+        },
+        {
+          "tab": "Deep Dive",
+          "content": "### How Skills Work\n\nEach skill is a folder containing a `SKILL.md` file with:\n\n1. **Frontmatter** — Name, description, and trigger patterns\n2. **Instructions** — Detailed guidelines for the AI to follow\n3. **Scripts** (optional) — Helper scripts the skill can run\n4. **Examples** (optional) — Reference implementations\n5. **Resources** (optional) — Templates, checklists, etc.\n\n### Skill Activation\n\nSkills activate based on **keyword matching** in your prompt:\n\n```\nUser: 'Audit my API for security vulnerabilities'\n→ Matches: security-audit, api-security-testing\n→ Antigravity reads SKILL.md for instructions\n→ Follows the skill's specific methodology\n```\n\n### The Skill Ecosystem\n\nAntigravity has 800+ skills covering:\n\n| Category | Examples |\n|----------|----------|\n| Frontend | React, Vue, Angular, Svelte, Next.js |\n| Backend | FastAPI, Express, Django, Laravel |\n| Database | PostgreSQL, MongoDB, Prisma, Drizzle |\n| DevOps | Docker, Kubernetes, Terraform, CI/CD |\n| Security | OWASP, penetration testing, encryption |\n| AI/ML | LangChain, RAG, embeddings, fine-tuning |\n| Mobile | React Native, Flutter, Expo, SwiftUI |\n\n### Creating Custom Skills\n\nYou can create your own skills:\n\n```\n.gemini/antigravity/skills/my-skill/\n└── SKILL.md\n```\n\nThe SKILL.md uses YAML frontmatter + Markdown:\n\n```yaml\n---\nname: my-custom-patterns\ndescription: Our team's coding standards and patterns\n---\n# Instructions\nAlways use our custom error handling pattern...\n```"
+        },
+        {
+          "tab": "Hands-On",
+          "type": "skill-finder",
+          "description": "Type a task description below. We'll show which skills would activate and why.",
+          "examples": [
+            { "input": "audit my React app for security issues", "skills": ["security-audit", "react-best-practices", "frontend-security-coder"], "reason": "Security keywords trigger the audit skill; React triggers React patterns; front-end code triggers XSS prevention." },
+            { "input": "set up a PostgreSQL database with Prisma", "skills": ["prisma-expert", "postgresql", "database-design"], "reason": "Prisma triggers the ORM skill; PostgreSQL triggers DB-specific patterns; database setup triggers schema design." },
+            { "input": "deploy my app to AWS with Docker", "skills": ["docker-expert", "aws-serverless", "cloud-devops"], "reason": "Docker triggers container expertise; AWS triggers cloud patterns; deployment triggers CI/CD patterns." },
+            { "input": "build a Telegram bot that answers questions using AI", "skills": ["telegram-bot-builder", "ai-engineer", "langchain-architecture"], "reason": "Telegram triggers bot building; AI triggers LLM patterns; question-answering triggers RAG/agent architecture." }
+          ]
+        },
+        {
+          "tab": "Quiz",
+          "questions": [
+            {
+              "question": "How are skills activated?",
+              "options": [
+                "You must manually enable each skill before using it",
+                "They activate automatically based on keywords in your prompt",
+                "You need to run a special command",
+                "Skills are always active for every request"
+              ],
+              "correct": 1,
+              "explanation": "Skills activate automatically when your prompt matches their trigger patterns. Ask about 'Docker' and the docker-expert skill activates. Ask about 'security' and security skills kick in."
+            },
+            {
+              "question": "What file defines a skill's instructions?",
+              "options": [
+                "package.json",
+                "SKILL.md",
+                "config.yaml",
+                "skill.js"
+              ],
+              "correct": 1,
+              "explanation": "Every skill is defined by a SKILL.md file containing YAML frontmatter (name, description) and Markdown instructions that the AI follows."
+            },
+            {
+              "question": "Can you create custom skills for your team?",
+              "options": [
+                "No, skills are read-only",
+                "Yes — create a SKILL.md in .gemini/antigravity/skills/your-skill/",
+                "Only Google can create skills",
+                "Yes, but they require an API key"
+              ],
+              "correct": 1,
+              "explanation": "Custom skills are just folders with a SKILL.md file in the skills directory. You can codify your team's patterns, coding standards, and domain knowledge."
+            }
+          ]
+        }
+      ],
+      "relatedTopics": ["what-is-antigravity", "prompt-to-app"],
+      "copyPastePrompts": [
+        {
+          "label": "Discover available skills",
+          "prompt": "What skills do I have installed? List them grouped by category (frontend, backend, security, DevOps, AI). For each category, show the top 5 most relevant skills with a one-line description.",
+          "whatItDoes": "Scans the skills directory and creates a categorized reference of everything available."
+        },
+        {
+          "label": "Create a custom skill",
+          "prompt": "Create a custom skill called 'our-api-standards' that enforces: (1) all endpoints return JSON with { data, error, meta } wrapper, (2) all routes require auth middleware, (3) all responses include request-id header. Save it to the skills directory.",
+          "whatItDoes": "Editor creates a SKILL.md with your team's API standards. Future requests will follow these patterns."
+        }
+      ]
+    },
+    {
+      "id": "prompt-to-app",
+      "title": "From Prompt to App",
+      "icon": "✨",
+      "difficulty": "advanced",
+      "estimatedMinutes": 15,
+      "learningObjectives": [
+        "Write prompts that produce excellent results on the first try",
+        "Apply the SPECIFIC framework for prompt writing",
+        "Debug common prompt mistakes and refine iteratively"
+      ],
+      "sections": [
+        {
+          "tab": "Overview",
+          "content": "The magic of Antigravity is going from a single {{prompt}} to a working application. Here's the full flow:\n\n1. You write a prompt describing what you want\n2. Antigravity proposes a {{plan}}\n3. You approve (or edit) the plan\n4. {{Agent}}s execute each step: creating files, running commands, checking the browser\n5. Antigravity shows you the result and asks for feedback\n6. You iterate until it's perfect\n\nThis app you're reading right now was built exactly this way."
+        },
+        {
+          "tab": "Deep Dive",
+          "content": "### The SPECIFIC Framework for Great Prompts\n\nThe quality of your prompt directly determines the quality of the output. Use SPECIFIC:\n\n**S — Stack** — Name your tech stack explicitly.\n❌ 'Build a web app'\n✅ 'Build a React + TypeScript app with Tailwind CSS'\n\n**P — Purpose** — What problem does this solve?\n❌ 'Make a dashboard'\n✅ 'Make a sales dashboard that shows daily revenue, top products, and a conversion funnel'\n\n**E — Examples** — Reference apps or designs you like.\n❌ 'Make it look modern'\n✅ 'Style similar to Linear.app — clean, minimal, dark mode with purple accents'\n\n**C — Constraints** — What are the boundaries?\n❌ (nothing)\n✅ 'Mobile-friendly, loads in under 2 seconds, works offline with localStorage'\n\n**I — Interactions** — What does the user do?\n❌ 'Add a form'\n✅ 'Users can add/edit/delete habits, check them off daily, and see weekly streaks'\n\n**F — Files** — What files should be created?\n❌ (nothing)\n✅ 'Create separate files for HTML, CSS, and JS. Store data in a JSON file.'\n\n**I — Intent** — What's the end goal?\n❌ (nothing)\n✅ 'This is a learning project to understand how REST APIs work'\n\n**C — Checks** — How do you know it worked?\n❌ (nothing)\n✅ 'Test it by adding 3 habits, checking them off, and verifying streaks persist after page refresh'\n\n### Real Example: Good vs. Great Prompt\n\n**Good prompt:**\n'Build me a habit tracker'\n\n**Great prompt:**\n'Build a habit tracker web app using vanilla HTML, CSS, and JS. Features: add/remove habits by name, daily check-off grid showing the last 7 days, streak counter for each habit, motivational quote from an API. Store data in localStorage. Dark theme with purple accents. Mobile-friendly (works at 375px width). Test it by: adding 3 habits, checking some off, refreshing the page, and verifying data persists.'\n\n### Iteration Patterns\n\nEven great first prompts need iteration. Common patterns:\n\n1. **Additive** — 'Now add a weekly summary chart using Chart.js'\n2. **Corrective** — 'The mobile layout is broken — the sidebar overlaps the content'\n3. **Refinement** — 'The purple is too bright — use a more muted palette'\n4. **Exploratory** — 'What else could we add to make this more useful?'"
+        },
+        {
+          "tab": "Hands-On",
+          "type": "prompt-improver",
+          "description": "Enter a basic prompt below. We'll score it against the SPECIFIC framework and suggest improvements.",
+          "badExamples": [
+            { "bad": "make a website", "improved": "Build a single-page portfolio website using HTML, CSS, and JavaScript. Include: a hero section with my name and tagline, a project grid showing 4 projects with images and descriptions, and a contact form. Dark theme with Inter font. Mobile-responsive. Test by viewing on desktop and mobile viewports." },
+            { "bad": "add login", "improved": "Add JWT-based authentication to my Express.js backend. Create /api/auth/register and /api/auth/login endpoints. Hash passwords with bcrypt (12 salt rounds). Return a JWT token on login. Add auth middleware that protects /api/dashboard routes. Write tests with Jest covering: successful registration, duplicate email rejection, successful login, wrong password rejection, and protected route access." },
+            { "bad": "fix the bug", "improved": "There's a bug in src/components/CartTotal.js — the total doesn't update when I remove items. Steps to reproduce: add 3 items to the cart, remove the second one, observe the total still includes the removed item's price. Debug by reading the component, tracing the state update flow, fixing the issue, and verifying with a browser test." }
+          ]
+        },
+        {
+          "tab": "Quiz",
+          "questions": [
+            {
+              "question": "What does the 'S' in the SPECIFIC framework stand for?",
+              "options": [
+                "Style",
+                "Stack — Name your tech stack explicitly",
+                "Speed",
+                "Security"
+              ],
+              "correct": 1,
+              "explanation": "S = Stack. Explicitly naming your tech stack (React, TypeScript, Tailwind, etc.) helps Antigravity generate code that matches your project instead of guessing."
+            },
+            {
+              "question": "Which prompt is more likely to produce a great result?",
+              "options": [
+                "'Build a todo app'",
+                "'Build a todo app with React and localStorage. Features: add/delete tasks, mark complete, filter by status. Dark UI with Shadcn components. Test by adding 5 tasks and filtering.'",
+                "Both are equally effective",
+                "Short prompts are always better"
+              ],
+              "correct": 1,
+              "explanation": "Specific prompts win. The second prompt specifies the stack (React), data persistence (localStorage), features, styling (Shadcn), and verification criteria — leaving much less room for misinterpretation."
+            },
+            {
+              "question": "You got a good result but want to add a feature. What's the best iteration pattern?",
+              "options": [
+                "Start over with a new prompt",
+                "Describe the new feature as an additive follow-up: 'Now add X to the existing app'",
+                "Edit the original files manually",
+                "Create a new workspace"
+              ],
+              "correct": 1,
+              "explanation": "Additive iteration is the most effective pattern. Antigravity keeps context from the current conversation, so 'Now add X' builds on existing work without starting over."
+            }
+          ]
+        }
+      ],
+      "relatedTopics": ["what-is-antigravity", "plans", "agents"],
+      "copyPastePrompts": [
+        {
+          "label": "Build a complete app from scratch",
+          "prompt": "Build a habit tracker web app using vanilla HTML, CSS, and JS.\n\nFeatures:\n- Add/remove habits by name\n- Daily check-off grid showing the last 7 days\n- Streak counter for each habit\n- Fetch a motivational quote from https://api.quotable.io/random\n\nRequirements:\n- Store data in localStorage\n- Dark theme with purple accents\n- Mobile-friendly (test at 375px width)\n- Smooth CSS transitions on interactions\n\nVerification:\n- Add 3 habits, check some off, refresh page, verify persistence\n- Test on both desktop and mobile viewports",
+          "whatItDoes": "Full SPECIFIC prompt: creates 4 files, implements all features, persists data, and runs browser verification."
+        },
+        {
+          "label": "Iterate on an existing app",
+          "prompt": "The habit tracker looks great! Now add:\n1. A weekly summary chart using Chart.js (bar chart showing completions per day)\n2. Export data to CSV with a download button\n3. A confetti animation (use canvas-confetti library) when all habits are completed for the day\n4. Dark/light theme toggle\n\nKeep the existing features working. Test each new feature after adding it.",
+          "whatItDoes": "Additive iteration: installs 2 libraries, adds 4 features, verifies nothing is broken."
+        }
+      ]
+    }
+  ]
+}
